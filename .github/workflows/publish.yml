@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -42,6 +42,55 @@ jobs:
             echo "Error: innerHTML/outerHTML detected in built userscript!"
             exit 1
           fi
+
+      - name: Extract release notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import path from 'node:path';
+
+          const tag = process.env.TAG;
+          const repo = process.env.REPO;
+          const ver = tag.replace(/^v/, '');
+          const lines = fs.readFileSync('CHANGELOG.md', 'utf8').split(/\r?\n/);
+
+          const escapedVer = ver.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const headerRe = new RegExp(`^##\\s+\\[${escapedVer}\\](?:\\s+-\\s+.*)?$`);
+          const startIdx = lines.findIndex((line) => headerRe.test(line));
+          if (startIdx === -1) {
+            throw new Error(`CHANGELOG.md is missing section '## [${ver}]' for tag ${tag}.`);
+          }
+
+          const bodyLines = [];
+          for (let i = startIdx + 1; i < lines.length; i++) {
+            if (/^##\s+\[/.test(lines[i]) || /^\[[^\]]+\]:\s+https?:\/\//.test(lines[i])) {
+              break;
+            }
+            bodyLines.push(lines[i]);
+          }
+
+          const notes = bodyLines.join('\n').trim();
+          if (!notes) {
+            throw new Error(`CHANGELOG.md section '## [${ver}]' is empty.`);
+          }
+
+          const tags = execFileSync('git', ['tag', '--list', 'v*', '--sort=version:refname'], { encoding: 'utf8' })
+            .split(/\r?\n/)
+            .filter(Boolean);
+          const idx = tags.indexOf(tag);
+          const compareLine = idx > 0
+            ? `**Full Changelog**: https://github.com/${repo}/compare/${tags[idx - 1]}...${tag}`
+            : `**Full Changelog**: https://github.com/${repo}/commits/${tag}`;
+
+          const outPath = path.join(process.env.RUNNER_TEMP, 'release-notes.md');
+          fs.writeFileSync(outPath, `${notes}\n\n${compareLine}\n`, 'utf8');
+          console.log(`Extracted release notes for ${tag} (${notes.length} chars) -> ${outPath}`);
+          EOF
 
       - name: Prepare GitHub Pages install files
         if: github.ref == 'refs/heads/main'
@@ -205,13 +254,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release edit "${GITHUB_REF_NAME}" \
+              --title "Video Enhancer ${GITHUB_REF_NAME}" \
+              --notes-file "${RUNNER_TEMP}/release-notes.md"
             gh release upload "${GITHUB_REF_NAME}" dist/video-enhancer.user.js dist/video-enhancer.meta.js --clobber
           else
             gh release create "${GITHUB_REF_NAME}" \
               dist/video-enhancer.user.js \
               dist/video-enhancer.meta.js \
               --title "Video Enhancer ${GITHUB_REF_NAME}" \
-              --generate-notes
+              --notes-file "${RUNNER_TEMP}/release-notes.md"
           fi
 
   deploy-pages:
