@@ -78,7 +78,8 @@ export type IconName =
   | 'upload'
   | 'copy'
   | 'check'
-  | 'search';
+  | 'search'
+  | 'chevronDown';
 
 export function svgIcon(name: IconName, size = 16): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -216,6 +217,9 @@ export function svgIcon(name: IconName, size = 16): SVGSVGElement {
     case 'search':
       draw('circle', { cx: 11, cy: 11, r: 7 });
       draw('line', { x1: 20, y1: 20, x2: 16.5, y2: 16.5 });
+      break;
+    case 'chevronDown':
+      draw('polyline', { points: '6 9 12 15 18 9' });
       break;
   }
 

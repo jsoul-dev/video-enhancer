@@ -45,7 +45,7 @@ button:disabled {
 .ve-dialog {
   width: 100%;
   max-width: 560px;
-  max-height: min(88vh, 760px);
+  max-height: min(92vh, 840px);
   background: #111317;
   border: 1px solid #2d313b;
   border-radius: 10px;
@@ -234,20 +234,26 @@ button:disabled {
 .ve-body::-webkit-scrollbar-thumb,
 .ve-host-list::-webkit-scrollbar-thumb,
 .ve-textarea::-webkit-scrollbar-thumb {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-}
-
-.ve-body:hover::-webkit-scrollbar-thumb,
-.ve-host-list:hover::-webkit-scrollbar-thumb,
-.ve-textarea:hover::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.24);
 }
 
 .ve-body::-webkit-scrollbar-thumb:hover,
 .ve-host-list::-webkit-scrollbar-thumb:hover,
 .ve-textarea::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.ve-body::-webkit-scrollbar-thumb:active,
+.ve-host-list::-webkit-scrollbar-thumb:active,
+.ve-textarea::-webkit-scrollbar-thumb:active {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.ve-body::-webkit-scrollbar-corner,
+.ve-host-list::-webkit-scrollbar-corner,
+.ve-textarea::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .ve-panel {
@@ -287,6 +293,20 @@ button:disabled {
   font-size: 13px;
   font-weight: 600;
   color: #f2f4f8;
+}
+
+.ve-sublabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #c4cbd8;
+}
+
+.ve-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid #232730;
 }
 
 .ve-hint {
@@ -379,9 +399,121 @@ button:disabled {
   border-color: #f0a32e;
 }
 
+.ve-select-wrap {
+  position: relative;
+}
+
+.ve-select-trigger {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.ve-select-trigger[aria-expanded='true'] {
+  border-color: #f0a32e;
+}
+
+.ve-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ve-select-icon {
+  color: #a8b0bf;
+  flex-shrink: 0;
+  display: inline-flex;
+  transition:
+    color 0.12s ease,
+    transform 0.14s ease;
+}
+
+.ve-select-trigger:hover .ve-select-icon,
+.ve-select-trigger[aria-expanded='true'] .ve-select-icon {
+  color: #f2f4f8;
+}
+
+.ve-select-trigger[aria-expanded='true'] .ve-select-icon {
+  transform: rotate(180deg);
+}
+
+.ve-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 4px;
+  border: 1px solid #353b48;
+  border-radius: 8px;
+  background: #181b21;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ve-select-menu[hidden] {
+  display: none;
+}
+
+.ve-select-option {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #d7dce6;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
+}
+
+.ve-select-option:hover {
+  background: #232833;
+  color: #f2f4f8;
+}
+
+.ve-select-option:focus-visible {
+  outline: 2px solid #f0a32e;
+  outline-offset: -2px;
+  background: #232833;
+  color: #f2f4f8;
+}
+
+.ve-select-option[aria-selected='true'] {
+  background: rgba(240, 163, 46, 0.14);
+  color: #f0a32e;
+  font-weight: 600;
+}
+
+.ve-select-option[aria-selected='true']:hover,
+.ve-select-option[aria-selected='true']:focus-visible {
+  background: rgba(240, 163, 46, 0.22);
+  color: #f0a32e;
+}
+
+.ve-select-check {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .ve-textarea {
-  min-height: 108px;
-  resize: vertical;
+  height: 108px;
+  resize: none;
   font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
   font-size: 12px;
   line-height: 1.5;
@@ -415,9 +547,9 @@ button:disabled {
 
 .ve-radio-option {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
   border: 1px solid #232730;
   border-radius: 8px;
   background: #16191f;
@@ -436,7 +568,8 @@ button:disabled {
 }
 
 .ve-radio-option input {
-  margin-top: 2px;
+  margin: 0;
+  flex-shrink: 0;
   accent-color: #f0a32e;
 }
 
@@ -589,6 +722,10 @@ button:disabled {
   gap: 8px;
 }
 
+.ve-paste-actions {
+  margin-top: 4px;
+}
+
 .ve-dropzone {
   border: 1px dashed #3a404f;
   border-radius: 8px;
@@ -611,19 +748,22 @@ button:disabled {
 
 .ve-mode-row {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
+  padding-top: 2px;
 }
 
 .ve-mode-choice {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
   color: #d7dce6;
 }
 
 .ve-mode-choice input {
+  margin: 0;
+  flex-shrink: 0;
   accent-color: #f0a32e;
 }
 
@@ -733,6 +873,8 @@ button:disabled {
   .ve-tab,
   .ve-toggle-track,
   .ve-toggle-track::after,
+  .ve-select-icon,
+  .ve-select-option,
   .ve-btn,
   .ve-dropzone {
     transition: none;

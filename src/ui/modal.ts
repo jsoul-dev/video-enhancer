@@ -100,10 +100,21 @@ export function openSettingsModal(initialTab?: TabId): void {
   const shadow = modalHost.attachShadow({ mode: 'open' });
   shadow.append(createStyleElement(modalCss));
 
+  let closeOpenDropdown: ((restoreFocus?: boolean) => void) | null = null;
+
   const backdrop = h('div', {
     class: 've-backdrop',
     onClick: (e: Event) => {
-      if (e.target === backdrop) closeSettingsModal();
+      if (e.target === backdrop) {
+        closeSettingsModal();
+        return;
+      }
+      if (
+        closeOpenDropdown &&
+        !(e.target instanceof Element && e.target.closest('.ve-select-wrap'))
+      ) {
+        closeOpenDropdown(false);
+      }
     },
   });
 
@@ -269,23 +280,109 @@ export function openSettingsModal(initialTab?: TabId): void {
       },
     }) as HTMLInputElement;
 
-    const qualitySelect = h(
-      'select',
+    const selectedQualityIndex = Math.max(
+      0,
+      QUALITY_OPTIONS.findIndex((opt) => opt.value === settings.youtubeEmbedQuality),
+    );
+    const selectedQuality = QUALITY_OPTIONS[selectedQualityIndex];
+
+    const qualityTrigger = h(
+      'button',
       {
         id: 've-yt-quality',
-        class: 've-select',
-        onChange: () => {
-          updateSettings({ youtubeEmbedQuality: qualitySelect.value as QualityTarget });
-        },
+        type: 'button',
+        class: 've-select ve-select-trigger',
+        'aria-haspopup': 'listbox',
+        'aria-expanded': 'false',
+        'aria-controls': 've-yt-quality-menu',
       },
-      ...QUALITY_OPTIONS.map((opt) =>
-        h(
-          'option',
-          { value: opt.value, selected: settings.youtubeEmbedQuality === opt.value },
-          opt.label,
-        ),
-      ),
-    ) as HTMLSelectElement;
+      h('span', { class: 've-select-value' }, selectedQuality.label),
+      h('span', { class: 've-select-icon' }, svgIcon('chevronDown', 15)),
+    ) as HTMLButtonElement;
+
+    let optionButtons: HTMLButtonElement[] = [];
+
+    const closeQualityMenu = (restoreFocus = false) => {
+      qualityMenu.hidden = true;
+      qualityTrigger.setAttribute('aria-expanded', 'false');
+      if (closeOpenDropdown === closeQualityMenu) closeOpenDropdown = null;
+      if (restoreFocus && qualityTrigger.isConnected) qualityTrigger.focus();
+    };
+
+    const openQualityMenu = (focusIndex = selectedQualityIndex) => {
+      qualityMenu.hidden = false;
+      qualityTrigger.setAttribute('aria-expanded', 'true');
+      closeOpenDropdown = closeQualityMenu;
+      qualityMenu.scrollIntoView({ block: 'nearest' });
+      optionButtons[focusIndex]?.focus();
+    };
+
+    const selectQuality = (value: QualityTarget) => {
+      closeQualityMenu(false);
+      if (value !== settings.youtubeEmbedQuality) {
+        updateSettings({ youtubeEmbedQuality: value });
+      }
+      const nextTrigger = shadow.getElementById('ve-yt-quality');
+      if (nextTrigger instanceof HTMLElement) nextTrigger.focus();
+    };
+
+    optionButtons = QUALITY_OPTIONS.map((opt, idx) => {
+      const isSelected = settings.youtubeEmbedQuality === opt.value;
+      return h(
+        'button',
+        {
+          type: 'button',
+          class: 've-select-option',
+          role: 'option',
+          'aria-selected': String(isSelected),
+          dataset: { value: opt.value },
+          onClick: () => selectQuality(opt.value),
+          onKeydown: (e: KeyboardEvent) => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              optionButtons[(idx + 1) % optionButtons.length]?.focus();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              optionButtons[(idx - 1 + optionButtons.length) % optionButtons.length]?.focus();
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              optionButtons[0]?.focus();
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              optionButtons[optionButtons.length - 1]?.focus();
+            } else if (e.key === 'Tab') {
+              closeQualityMenu(false);
+            }
+          },
+        },
+        h('span', {}, opt.label),
+        isSelected ? h('span', { class: 've-select-check' }, svgIcon('check', 14)) : null,
+      ) as HTMLButtonElement;
+    });
+
+    const qualityMenu = h(
+      'div',
+      {
+        id: 've-yt-quality-menu',
+        class: 've-select-menu',
+        role: 'listbox',
+        'aria-labelledby': 've-yt-quality-label',
+        hidden: true,
+      },
+      ...optionButtons,
+    );
+
+    qualityTrigger.addEventListener('click', () => {
+      if (qualityMenu.hidden) openQualityMenu();
+      else closeQualityMenu(false);
+    });
+
+    qualityTrigger.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openQualityMenu(selectedQualityIndex);
+      }
+    });
 
     return h(
       'div',
@@ -337,8 +434,12 @@ export function openSettingsModal(initialTab?: TabId): void {
       h(
         'div',
         { class: 've-field' },
-        h('label', { class: 've-label', for: 've-yt-quality' }, 'YouTube embed default quality'),
-        qualitySelect,
+        h(
+          'label',
+          { id: 've-yt-quality-label', class: 've-label', for: 've-yt-quality' },
+          'YouTube embed default quality',
+        ),
+        h('div', { class: 've-select-wrap' }, qualityTrigger, qualityMenu),
         h(
           'span',
           { class: 've-hint' },
@@ -763,38 +864,42 @@ export function openSettingsModal(initialTab?: TabId): void {
       ),
       h(
         'div',
-        { class: 've-field' },
-        h('span', { class: 've-label' }, 'Import hosts or full JSON'),
+        { class: 've-section' },
         h(
           'div',
-          { class: 've-mode-row' },
+          { class: 've-field' },
+          h('span', { class: 've-label' }, 'Import hosts or full JSON'),
           h(
-            'label',
-            { class: 've-mode-choice' },
-            h('input', {
-              type: 'radio',
-              name: 've-import-mode',
-              value: 'merge',
-              checked: importMode === 'merge',
-              onChange: () => {
-                importMode = 'merge';
-              },
-            }),
-            'Merge with existing hosts',
-          ),
-          h(
-            'label',
-            { class: 've-mode-choice' },
-            h('input', {
-              type: 'radio',
-              name: 've-import-mode',
-              value: 'replace',
-              checked: importMode === 'replace',
-              onChange: () => {
-                importMode = 'replace';
-              },
-            }),
-            'Replace existing hosts',
+            'div',
+            { class: 've-mode-row' },
+            h(
+              'label',
+              { class: 've-mode-choice' },
+              h('input', {
+                type: 'radio',
+                name: 've-import-mode',
+                value: 'merge',
+                checked: importMode === 'merge',
+                onChange: () => {
+                  importMode = 'merge';
+                },
+              }),
+              'Merge with existing hosts',
+            ),
+            h(
+              'label',
+              { class: 've-mode-choice' },
+              h('input', {
+                type: 'radio',
+                name: 've-import-mode',
+                value: 'replace',
+                checked: importMode === 'replace',
+                onChange: () => {
+                  importMode = 'replace';
+                },
+              }),
+              'Replace existing hosts',
+            ),
           ),
         ),
         h(
@@ -806,7 +911,7 @@ export function openSettingsModal(initialTab?: TabId): void {
               void runRemoteImport(importUrlDraft, true);
             },
           },
-          h('label', { class: 've-label', for: 've-import-url' }, 'Import from URL'),
+          h('label', { class: 've-sublabel', for: 've-import-url' }, 'Import from URL'),
           h(
             'div',
             { class: 've-inline-form' },
@@ -820,30 +925,34 @@ export function openSettingsModal(initialTab?: TabId): void {
           ),
         ),
         dropzone,
-        h('label', { class: 've-label', for: 've-import-text' }, 'Or paste data directly'),
-        textarea,
         h(
           'div',
-          { class: 've-action-row' },
+          { class: 've-field' },
+          h('label', { class: 've-sublabel', for: 've-import-text' }, 'Or paste data directly'),
+          textarea,
           h(
-            'button',
-            {
-              type: 'button',
-              class: 've-btn ve-btn-primary',
-              disabled: importLoading,
-              onClick: () => {
-                if (isRemoteConfigUrl(importDraft)) {
-                  void runRemoteImport(importDraft, false);
-                  return;
-                }
-                const result = importConfigText(importDraft, importMode);
-                importStatus = { kind: result.ok ? 'ok' : 'error', text: result.message };
-                if (result.ok) importDraft = '';
-                renderAll();
+            'div',
+            { class: 've-action-row ve-paste-actions' },
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 've-btn ve-btn-primary',
+                disabled: importLoading,
+                onClick: () => {
+                  if (isRemoteConfigUrl(importDraft)) {
+                    void runRemoteImport(importDraft, false);
+                    return;
+                  }
+                  const result = importConfigText(importDraft, importMode);
+                  importStatus = { kind: result.ok ? 'ok' : 'error', text: result.message };
+                  if (result.ok) importDraft = '';
+                  renderAll();
+                },
               },
-            },
-            svgIcon('check', 15),
-            importLoading ? 'Fetching...' : 'Import now',
+              svgIcon('check', 15),
+              importLoading ? 'Fetching...' : 'Import now',
+            ),
           ),
         ),
       ),
@@ -863,6 +972,7 @@ export function openSettingsModal(initialTab?: TabId): void {
   }
 
   function renderPanels(): void {
+    closeOpenDropdown = null;
     body.replaceChildren(buildPlaybackPanel(), buildHostsPanel(), buildTransferPanel());
   }
 
@@ -881,6 +991,10 @@ export function openSettingsModal(initialTab?: TabId): void {
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
+      if (closeOpenDropdown) {
+        closeOpenDropdown(true);
+        return;
+      }
       closeSettingsModal();
       return;
     }
