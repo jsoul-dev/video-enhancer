@@ -5,7 +5,7 @@
     <img alt="Video Enhancer" src="./brand/logo/video-enhancer-horizontal.svg" width="360" />
   </picture>
 
-  <p><strong>Auto-mute HTML5 and YouTube embed videos, force 1080p/highest quality on YouTube embeds, clean up native video controls, and manage excluded sites.</strong></p>
+  <p><strong>Auto-mute web videos, 1080p YouTube embeds, clean HTML5 controls &amp; site exclusions.</strong></p>
 
   <p>
     <a href="https://greasyfork.org/en/scripts/614018-video-enhancer"><img alt="Version" src="https://img.shields.io/badge/version-1.1.0-f0a32e?style=flat-square" /></a>
