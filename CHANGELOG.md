@@ -4,6 +4,17 @@ All notable changes to **Video Enhancer** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2027-01-01
+
+### Changed
+- Replaced the native YouTube embed quality `<select>` with a dark-styled custom listbox dropdown matching the Settings modal theme.
+- Vertically centered the radio buttons inside each **Direct HTML5 video player** card.
+- Improved section hierarchy, divider, and spacing across the **Import / Export** tab and raised modal `max-height` so status banners fit without triggering outer scrollbars.
+
+### Fixed
+- Fixed Chromium custom scrollbar hover repaint glitches by using a subtle always-visible pill thumb that brightens on direct thumb hover/active.
+- Disabled `<textarea>` resize in **Import / Export** to eliminate the clipped white corner handle artifact.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added
@@ -42,6 +53,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed auto-mute volume zeroing so unmuting restores sound immediately without dragging the volume slider up.
 - Added YouTube embed API mute synchronization and parent-host exclusion checks for embeds.
 
+[1.1.1]: https://github.com/jsoul-dev/video-enhancer/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/jsoul-dev/video-enhancer/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/jsoul-dev/video-enhancer/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/jsoul-dev/video-enhancer/compare/v1.0.0...v1.0.1
