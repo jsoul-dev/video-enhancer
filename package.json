@@ -19,7 +19,8 @@
     "html5-video",
     "youtube-embed",
     "auto-mute",
-    "video-player"
+    "video-player",
+    "greasyfork"
   ],
   "type": "module",
   "private": true,
