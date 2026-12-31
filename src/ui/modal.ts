@@ -21,6 +21,7 @@ import modalCss from '@/styles/modal.css?inline';
 import type { ImportMode, PlayerMode, QualityTarget } from '@/typings';
 import { createStyleElement, h, svgIcon } from '@/utils/dom';
 import { getCurrentSiteHost, isHostExcluded, isYouTubeRegularPage } from '@/utils/host';
+import { fetchRemoteText, isRemoteConfigUrl } from '@/utils/remoteImport';
 import { showToast } from '@/ui/toast';
 
 type TabId = 'playback' | 'hosts' | 'transfer';
@@ -156,6 +157,8 @@ export function openSettingsModal(initialTab?: TabId): void {
   shadow.append(backdrop);
 
   let importDraft = '';
+  let importUrlDraft = '';
+  let importLoading = false;
   let importStatus: { kind: 'ok' | 'error'; text: string } | null = null;
   let hostFeedback = '';
 
@@ -573,6 +576,47 @@ export function openSettingsModal(initialTab?: TabId): void {
   }
 
   function buildTransferPanel(): HTMLElement {
+    const runRemoteImport = async (rawUrl: string, clearUrlInput: boolean) => {
+      const targetUrl = rawUrl.trim();
+      if (!targetUrl) {
+        importStatus = { kind: 'error', text: 'Enter a .txt or .json URL to fetch.' };
+        renderPanels();
+        return;
+      }
+
+      importLoading = true;
+      importStatus = null;
+      renderPanels();
+
+      try {
+        const text = await fetchRemoteText(targetUrl);
+        const result = importConfigText(text, importMode);
+        importStatus = { kind: result.ok ? 'ok' : 'error', text: result.message };
+        if (result.ok) {
+          if (clearUrlInput) importUrlDraft = '';
+          else importDraft = '';
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Could not fetch remote file.';
+        importStatus = { kind: 'error', text: msg };
+      } finally {
+        importLoading = false;
+        renderAll();
+      }
+    };
+
+    const urlInput = h('input', {
+      id: 've-import-url',
+      type: 'url',
+      class: 've-input',
+      value: importUrlDraft,
+      disabled: importLoading,
+      placeholder: 'https://raw.githubusercontent.com/.../excluded-hosts.txt',
+      onInput: () => {
+        importUrlDraft = urlInput.value;
+      },
+    }) as HTMLInputElement;
+
     const fileInput = h('input', {
       type: 'file',
       accept: '.json,.txt,application/json,text/plain',
@@ -591,7 +635,8 @@ export function openSettingsModal(initialTab?: TabId): void {
     const textarea = h('textarea', {
       id: 've-import-text',
       class: 've-textarea',
-      placeholder: 'Paste Video Enhancer JSON or one domain/URL per line...',
+      disabled: importLoading,
+      placeholder: 'Paste Video Enhancer JSON, one domain per line, or a raw .txt/.json URL...',
       value: importDraft,
       onInput: () => {
         importDraft = textarea.value;
@@ -720,9 +765,6 @@ export function openSettingsModal(initialTab?: TabId): void {
         'div',
         { class: 've-field' },
         h('span', { class: 've-label' }, 'Import hosts or full JSON'),
-        dropzone,
-        h('label', { class: 've-label', for: 've-import-text' }, 'Or paste data directly'),
-        textarea,
         h(
           'div',
           { class: 've-mode-row' },
@@ -756,6 +798,31 @@ export function openSettingsModal(initialTab?: TabId): void {
           ),
         ),
         h(
+          'form',
+          {
+            class: 've-field',
+            onSubmit: (e: Event) => {
+              e.preventDefault();
+              void runRemoteImport(importUrlDraft, true);
+            },
+          },
+          h('label', { class: 've-label', for: 've-import-url' }, 'Import from URL'),
+          h(
+            'div',
+            { class: 've-inline-form' },
+            urlInput,
+            h(
+              'button',
+              { type: 'submit', class: 've-btn ve-btn-primary', disabled: importLoading },
+              svgIcon('download', 15),
+              importLoading ? 'Fetching...' : 'Fetch & import',
+            ),
+          ),
+        ),
+        dropzone,
+        h('label', { class: 've-label', for: 've-import-text' }, 'Or paste data directly'),
+        textarea,
+        h(
           'div',
           { class: 've-action-row' },
           h(
@@ -763,7 +830,12 @@ export function openSettingsModal(initialTab?: TabId): void {
             {
               type: 'button',
               class: 've-btn ve-btn-primary',
+              disabled: importLoading,
               onClick: () => {
+                if (isRemoteConfigUrl(importDraft)) {
+                  void runRemoteImport(importDraft, false);
+                  return;
+                }
                 const result = importConfigText(importDraft, importMode);
                 importStatus = { kind: result.ok ? 'ok' : 'error', text: result.message };
                 if (result.ok) importDraft = '';
@@ -771,7 +843,7 @@ export function openSettingsModal(initialTab?: TabId): void {
               },
             },
             svgIcon('check', 15),
-            'Import now',
+            importLoading ? 'Fetching...' : 'Import now',
           ),
         ),
       ),

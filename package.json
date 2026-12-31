@@ -1,6 +1,6 @@
 {
   "name": "video-enhancer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Auto-mute HTML5 and YouTube embed videos, force 1080p/highest quality on YouTube embeds, clean up native video controls, and manage excluded sites.",
   "author": "jsoul-dev",
   "license": "MIT",

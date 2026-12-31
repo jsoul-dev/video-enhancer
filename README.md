@@ -2,7 +2,7 @@
 
 Userscript for controlling HTML5 `<video>` elements and YouTube embeds across the web without altering normal `youtube.com` browsing.
 
-[![Version](https://img.shields.io/badge/version-1.0.1-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
+[![Version](https://img.shields.io/badge/version-1.0.2-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
 [![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-auto--synced-670000?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square)](https://jsoul-dev.github.io/video-enhancer/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE)
@@ -25,7 +25,7 @@ Userscript for controlling HTML5 `<video>` elements and YouTube embeds across th
 - **Excluded hosts and import/export**:
   - Exclude or re-enable the current site in one click from the userscript menu or Settings modal (`Alt+Shift+V`).
   - Subdomain matching is automatic (`twitch.tv` covers `*.twitch.tv`), and YouTube embeds respect their embedding parent site's exclusion.
-  - Export full settings as JSON or a plain host list; import by file drop, file picker, or pasting JSON / newline-separated URLs and domains (merge or replace).
+  - Export full settings as JSON or a plain host list; import from a remote `.txt`/`.json` URL, by file drop, file picker, or pasting JSON / newline-separated URLs and domains (merge or replace).
 
 ## Development
 
@@ -60,6 +60,7 @@ src/
   utils/
     dom.ts                    Trusted Types safe DOM and SVG helpers
     host.ts                   Host normalization, subdomain matching, embed detection
+    remoteImport.ts           Remote .txt/.json URL fetcher via GM_xmlhttpRequest
 ```
 
 ## License

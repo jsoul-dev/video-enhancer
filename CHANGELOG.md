@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Added Import from URL in Settings (using `GM_xmlhttpRequest` with `fetch` fallback) to load `.txt` host lists or `.json` config bundles directly from raw GitHub URLs, Gists, or other HTTPS links.
+- Automatically detects `.txt` and `.json` URLs pasted into the direct import box instead of adding the link's domain as an excluded host.
+
 ## 1.0.1
 
 - Changed default HTML5 video player mode to `Clean native controls`.
