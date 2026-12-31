@@ -3,7 +3,6 @@ import { QUALITY_LADDER } from '@/const';
 import { getSettings } from '@/state/store';
 import type { QualityTarget, YouTubePlayerElement } from '@/typings';
 import { isYouTubeEmbedFrame } from '@/utils/host';
-import { debugLog } from '@/utils/logger';
 
 let active = false;
 let observer: MutationObserver | null = null;
@@ -109,7 +108,6 @@ function applyQuality(): void {
     }
 
     retryCount += 1;
-    debugLog('requested YouTube embed quality:', chosen, 'available:', available);
   } catch {
     // Player methods may throw briefly before stream manifests finish loading.
   }
@@ -154,7 +152,6 @@ export function startYouTubeEmbedQuality(): void {
   }, 400);
 
   applyQuality();
-  debugLog('YouTube embed quality controller active:', getSettings().youtubeEmbedQuality);
 }
 
 export function stopYouTubeEmbedQuality(): void {

@@ -41,63 +41,29 @@ button:disabled {
   inset: 0;
   pointer-events: auto;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ve-center-play {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 1px solid #393f4d;
-  background: rgba(17, 19, 23, 0.88);
-  color: #f2f4f8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 3px;
-  transition:
-    transform 0.14s ease,
-    background-color 0.14s ease,
-    opacity 0.16s ease;
-}
-
-.ve-center-play:hover {
-  background: #1d2129;
-  transform: scale(1.05);
-}
-
-.ve-center-play:active {
-  transform: scale(0.97);
-}
-
-.ve-center-play:focus-visible {
-  outline: 2px solid #f0a32e;
-  outline-offset: 3px;
-}
-
-.ve-root[data-playing='1'] .ve-center-play {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .ve-dock {
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: 10px;
+  bottom: 8px;
   pointer-events: auto;
-  background: rgba(17, 19, 23, 0.94);
-  border: 1px solid #2d313b;
-  border-radius: 8px;
-  padding: 6px 10px 7px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 6px 4px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
+}
+
+.ve-progress-track,
+.ve-controls-row {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 4px rgba(0, 0, 0, 0.45));
 }
 
 .ve-root[data-idle='1'] .ve-dock {
@@ -244,11 +210,11 @@ button:disabled {
 }
 
 .ve-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(17, 19, 23, 0.45);
 }
 
 .ve-btn:active {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(17, 19, 23, 0.65);
 }
 
 .ve-btn:focus-visible {
@@ -305,12 +271,12 @@ button:disabled {
   margin-left: 6px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: #c7cdd8;
+  color: #e6eaf2;
   white-space: nowrap;
 }
 
 .ve-time-current {
-  color: #f2f4f8;
+  color: #ffffff;
 }
 
 .ve-speed-wrap {
@@ -366,12 +332,6 @@ button:disabled {
 }
 
 @container (max-width: 420px) {
-  .ve-center-play {
-    width: 42px;
-    height: 42px;
-    margin-bottom: 44px;
-  }
-
   .ve-dock {
     left: 6px;
     right: 6px;
@@ -410,7 +370,6 @@ button:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ve-center-play,
   .ve-dock,
   .ve-progress-track,
   .ve-progress-thumb,

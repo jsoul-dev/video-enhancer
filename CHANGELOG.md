@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Changed default HTML5 video player mode to `Clean native controls`.
+- Made the custom overlay player dock transparent and removed the center play button circle so the video stays unobstructed.
+- Removed the default pre-populated excluded hosts list so new installs start empty, and replaced Reset defaults with Clear all.
+- Removed console debug logging and its toggle from Settings.
+- Styled thin overlay-like scrollbars in the Settings modal.
+
 ## 1.0.0
 
 - Rewrote the monolithic `Auto Mute HTML5 Video` script into a modular TypeScript + Vite userscript (`Video Enhancer`).

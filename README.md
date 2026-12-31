@@ -2,7 +2,7 @@
 
 Userscript for controlling HTML5 `<video>` elements and YouTube embeds across the web without altering normal `youtube.com` browsing.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
+[![Version](https://img.shields.io/badge/version-1.0.1-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
 [![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-auto--synced-670000?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square)](https://jsoul-dev.github.io/video-enhancer/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE)
@@ -19,8 +19,8 @@ Userscript for controlling HTML5 `<video>` elements and YouTube embeds across th
 - **Auto-mute on load**: Mutes HTML5 `<video>` elements and YouTube `/embed/` iframes on load and during the opening settle window (configurable, default `1200 ms`), then hands volume control back. Preserves the underlying volume level so unmuting restores sound right away.
 - **YouTube embed quality lock**: Automatically selects `1080p` (or `Highest available`, `2160p`, `1440p`, `720p`, or `Off`) inside YouTube embeds. Leaves regular `youtube.com` pages untouched.
 - **Direct HTML5 video player modes**:
-  - **Custom overlay player** (default): Replaces native browser `<video controls>` with a Shadow DOM overlay player (no dark bottom gradient, scrub timeline with hover timestamp preview, volume slider, playback speed menu, loop toggle, Picture-in-Picture, fullscreen, and keyboard shortcuts).
-  - **Clean native controls**: Keeps the browser's built-in HTML5 controls while stripping Chromium's dark bottom gradient scrim.
+  - **Clean native controls** (default): Keeps the browser's built-in HTML5 controls while stripping Chromium's dark bottom gradient scrim.
+  - **Custom overlay player**: Replaces native browser `<video controls>` with a transparent Shadow DOM overlay player (no bottom box or gradient, scrub timeline with hover timestamp preview, volume slider, playback speed menu, loop toggle, Picture-in-Picture, fullscreen, and keyboard shortcuts).
   - **Browser native**: Leaves native HTML5 video controls unchanged.
 - **Excluded hosts and import/export**:
   - Exclude or re-enable the current site in one click from the userscript menu or Settings modal (`Alt+Shift+V`).
@@ -60,7 +60,6 @@ src/
   utils/
     dom.ts                    Trusted Types safe DOM and SVG helpers
     host.ts                   Host normalization, subdomain matching, embed detection
-    logger.ts                 Optional console debug logging
 ```
 
 ## License

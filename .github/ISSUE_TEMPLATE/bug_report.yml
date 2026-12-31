@@ -41,4 +41,4 @@ body:
     id: console
     attributes:
       label: Console logs or screenshots
-      description: Enable Console debug logging in Settings and paste any relevant output.
+      description: Paste any relevant DevTools console output or screenshots.

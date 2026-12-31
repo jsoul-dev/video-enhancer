@@ -8,12 +8,12 @@ import {
 } from '@/const';
 import {
   addExcludedHosts,
+  clearExcludedHosts,
   exportConfigBundle,
   exportHostsText,
   getSettings,
   importConfigText,
   removeExcludedHost,
-  resetExcludedHosts,
   toggleHostExcluded,
   updateSettings,
 } from '@/state/store';
@@ -380,33 +380,6 @@ export function openSettingsModal(initialTab?: TabId): void {
           ),
         ),
       ),
-      h(
-        'div',
-        { class: 've-row-setting' },
-        h(
-          'div',
-          { class: 've-setting-copy' },
-          h('label', { class: 've-label', for: 've-debug' }, 'Console debug logging'),
-          h(
-            'span',
-            { class: 've-hint' },
-            'Logs auto-mute and quality actions to DevTools console.',
-          ),
-        ),
-        h(
-          'label',
-          { class: 've-toggle' },
-          h('input', {
-            id: 've-debug',
-            type: 'checkbox',
-            checked: settings.debug,
-            onChange: (e: Event) => {
-              updateSettings({ debug: (e.target as HTMLInputElement).checked });
-            },
-          }),
-          h('span', { class: 've-toggle-track' }),
-        ),
-      ),
     );
   }
 
@@ -586,13 +559,14 @@ export function openSettingsModal(initialTab?: TabId): void {
           {
             type: 'button',
             class: 've-btn',
+            disabled: settings.excludedHosts.length === 0,
             onClick: () => {
-              resetExcludedHosts();
-              hostFeedback = 'Restored default excluded hosts.';
+              clearExcludedHosts();
+              hostFeedback = 'Cleared all excluded hosts.';
               renderAll();
             },
           },
-          'Reset defaults',
+          'Clear all',
         ),
       ),
     );

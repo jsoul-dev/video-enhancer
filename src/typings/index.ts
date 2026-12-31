@@ -10,7 +10,6 @@ export interface Settings {
   youtubeEmbedQuality: QualityTarget;
   playerMode: PlayerMode;
   excludedHosts: string[];
-  debug: boolean;
 }
 
 export interface ExportBundle {

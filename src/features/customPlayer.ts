@@ -3,7 +3,6 @@ import { releaseVideoForUser } from '@/features/autoMute';
 import playerCss from '@/styles/player.css?inline';
 import { createStyleElement, formatTime, h, svgIcon } from '@/utils/dom';
 import { isYouTubeEmbedFrame } from '@/utils/host';
-import { debugLog } from '@/utils/logger';
 
 const THIRD_PARTY_PLAYER_SELECTOR = [
   '.video-js',
@@ -125,35 +124,17 @@ function createPlayerInstance(video: HTMLVideoElement): PlayerInstance | null {
 
   const root = h('div', { class: 've-root', dataset: { playing: '0', idle: '0' } });
 
-  const centerPlayBtn = h(
-    'button',
-    {
-      type: 'button',
-      class: 've-center-play',
-      'aria-label': 'Play video',
-      onClick: (e: Event) => {
-        e.stopPropagation();
-        togglePlay();
-      },
+  const surface = h('div', {
+    class: 've-surface',
+    onClick: () => {
+      closeSpeedMenu();
+      togglePlay();
     },
-    svgIcon('play', 24),
-  );
-
-  const surface = h(
-    'div',
-    {
-      class: 've-surface',
-      onClick: () => {
-        closeSpeedMenu();
-        togglePlay();
-      },
-      onDblclick: (e: Event) => {
-        e.preventDefault();
-        toggleFullscreen();
-      },
+    onDblclick: (e: Event) => {
+      e.preventDefault();
+      toggleFullscreen();
     },
-    centerPlayBtn,
-  );
+  });
 
   const bufferedBar = h('div', { class: 've-progress-buffered' });
   const playedBar = h('div', { class: 've-progress-played' });
@@ -677,7 +658,6 @@ function createPlayerInstance(video: HTMLVideoElement): PlayerInstance | null {
     destroy,
   };
   instances.set(video, instance);
-  debugLog('mounted custom overlay player on', video.id || video.currentSrc || 'video');
   return instance;
 }
 

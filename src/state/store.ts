@@ -69,7 +69,6 @@ export function normalizeSettings(raw: unknown): Settings {
       input.excludedHosts === undefined
         ? [...DEFAULT_EXCLUDED_HOSTS]
         : normalizeExcludedHosts(input.excludedHosts),
-    debug: typeof input.debug === 'boolean' ? input.debug : DEFAULT_SETTINGS.debug,
   };
 }
 
@@ -155,8 +154,8 @@ export function toggleHostExcluded(hostname: string): boolean {
   return true;
 }
 
-export function resetExcludedHosts(): void {
-  updateSettings({ excludedHosts: [...DEFAULT_EXCLUDED_HOSTS] });
+export function clearExcludedHosts(): void {
+  updateSettings({ excludedHosts: [] });
 }
 
 export function exportConfigBundle(): ExportBundle {

@@ -11,7 +11,6 @@ import type { Settings } from '@/typings';
 import { initShortcutsAndMenu, refreshMenuCommands } from '@/ui/menu';
 import { refreshSettingsModal } from '@/ui/modal';
 import { isTopFrame, isYouTubeEmbedFrame, shouldRunMediaFeatures } from '@/utils/host';
-import { debugLog } from '@/utils/logger';
 
 function syncFeatures(settings: Settings, prev?: Settings): void {
   const allowed = shouldRunMediaFeatures(settings.excludedHosts);
@@ -68,4 +67,3 @@ if (isTopFrame()) {
 }
 
 syncFeatures(getSettings());
-debugLog('initialized on', location.href, 'topFrame:', isTopFrame());

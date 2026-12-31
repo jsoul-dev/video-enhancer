@@ -7,21 +7,14 @@ export const STORAGE_KEYS = {
   settings: 've_settings_v1',
 } as const;
 
-export const DEFAULT_EXCLUDED_HOSTS: readonly string[] = [
-  'facebook.com',
-  'twitch.tv',
-  'github.com',
-  'x.com',
-  '192.168.100.6',
-];
+export const DEFAULT_EXCLUDED_HOSTS: readonly string[] = [];
 
 export const DEFAULT_SETTINGS: Settings = {
   autoMute: true,
   settleMs: 1200,
   youtubeEmbedQuality: 'hd1080',
-  playerMode: 'custom',
-  excludedHosts: [...DEFAULT_EXCLUDED_HOSTS],
-  debug: false,
+  playerMode: 'clean-native',
+  excludedHosts: [],
 };
 
 export const SETTLE_MS_MIN = 200;
@@ -54,14 +47,14 @@ export const PLAYER_MODE_OPTIONS: readonly {
   hint: string;
 }[] = [
   {
-    value: 'custom',
-    label: 'Custom overlay player',
-    hint: 'Replaces native HTML5 video controls with a gradient-free overlay player',
-  },
-  {
     value: 'clean-native',
     label: 'Clean native controls',
     hint: 'Keeps browser controls and strips the dark bottom gradient',
+  },
+  {
+    value: 'custom',
+    label: 'Custom overlay player',
+    hint: 'Replaces native HTML5 video controls with a transparent overlay player',
   },
   {
     value: 'native',

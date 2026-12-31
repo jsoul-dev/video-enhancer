@@ -2,7 +2,6 @@ import { unsafeWindow } from '$';
 import { getSettings } from '@/state/store';
 import type { YouTubePlayerElement } from '@/typings';
 import { isYouTubeEmbedFrame } from '@/utils/host';
-import { debugLog } from '@/utils/logger';
 
 let active = false;
 let observer: MutationObserver | null = null;
@@ -51,7 +50,6 @@ function startEnforcing(video: HTMLVideoElement): void {
   releaseTimers.delete(video);
   enforcing.add(video);
   muteVideo(video);
-  debugLog('enforcing mute on', video.currentSrc || video.src || '(pending src)');
 }
 
 function keepMuted(video: HTMLVideoElement): void {
@@ -65,7 +63,6 @@ function scheduleRelease(video: HTMLVideoElement): void {
   const timer = window.setTimeout(() => {
     enforcing.delete(video);
     releaseTimers.delete(video);
-    debugLog('released mute enforcement after settle window');
   }, settleMs);
   releaseTimers.set(video, timer);
 }
@@ -172,8 +169,6 @@ export function startAutoMute(): void {
   document.addEventListener('playing', onPlaying, true);
   document.addEventListener('keydown', onUserUnmuteIntent, true);
   document.addEventListener('pointerdown', onUserUnmuteIntent, true);
-
-  debugLog('auto-mute started on', location.href);
 }
 
 export function stopAutoMute(): void {
@@ -194,5 +189,4 @@ export function stopAutoMute(): void {
   document.removeEventListener('pointerdown', onUserUnmuteIntent, true);
 
   document.querySelectorAll('video').forEach((v) => releaseVideoForUser(v));
-  debugLog('auto-mute stopped');
 }

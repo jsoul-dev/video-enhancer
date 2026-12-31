@@ -8,6 +8,7 @@ pnpm-debug.log*
 node_modules
 dist
 anti-slop
+my-excluded-hosts.*
 *.local
 *.tsbuildinfo
 

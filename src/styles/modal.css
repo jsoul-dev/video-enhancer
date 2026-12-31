@@ -45,7 +45,7 @@ button:disabled {
 .ve-dialog {
   width: 100%;
   max-width: 560px;
-  max-height: min(86vh, 720px);
+  max-height: min(88vh, 760px);
   background: #111317;
   border: 1px solid #2d313b;
   border-radius: 10px;
@@ -193,9 +193,61 @@ button:disabled {
 .ve-body {
   padding: 18px 20px 20px;
   overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Only set standard scrollbar-* where ::-webkit-scrollbar is unsupported (Firefox);
+   setting scrollbar-width in Chromium disables ::-webkit-scrollbar rules. */
+@supports not selector(::-webkit-scrollbar) {
+  .ve-body,
+  .ve-host-list,
+  .ve-textarea {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+}
+
+.ve-body::-webkit-scrollbar,
+.ve-host-list::-webkit-scrollbar,
+.ve-textarea::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ve-body::-webkit-scrollbar-track,
+.ve-host-list::-webkit-scrollbar-track,
+.ve-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ve-body::-webkit-scrollbar-button,
+.ve-host-list::-webkit-scrollbar-button,
+.ve-textarea::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.ve-body::-webkit-scrollbar-thumb,
+.ve-host-list::-webkit-scrollbar-thumb,
+.ve-textarea::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.ve-body:hover::-webkit-scrollbar-thumb,
+.ve-host-list:hover::-webkit-scrollbar-thumb,
+.ve-textarea:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.ve-body::-webkit-scrollbar-thumb:hover,
+.ve-host-list::-webkit-scrollbar-thumb:hover,
+.ve-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
 }
 
 .ve-panel {
@@ -486,6 +538,7 @@ button:disabled {
   background: #14171c;
   max-height: 240px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .ve-host-item {
