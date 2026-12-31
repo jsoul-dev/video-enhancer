@@ -1,0 +1,184 @@
+name: Publish Userscript
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and Build
+        run: npm run build
+
+      - name: Verify Trusted Types CSP compliance
+        run: |
+          if grep -En "innerHTML|outerHTML" dist/video-enhancer.user.js; then
+            echo "Error: innerHTML/outerHTML detected in built userscript!"
+            exit 1
+          fi
+
+      - name: Prepare GitHub Pages install files
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const [owner, repo] = process.env.REPO.split('/');
+          const pagesBase = `https://${owner}.github.io/${repo}`;
+
+          const addUpdateUrls = (text) => {
+            if (text.includes('@updateURL')) return text;
+            return text.replace(
+              '// ==/UserScript==',
+              `// @updateURL    ${pagesBase}/install.meta.js\n// @downloadURL  ${pagesBase}/install.user.js\n// ==/UserScript==`,
+            );
+          };
+
+          const userJs = fs.readFileSync('dist/video-enhancer.user.js', 'utf8');
+          const metaJs = fs.readFileSync('dist/video-enhancer.meta.js', 'utf8');
+          fs.writeFileSync('dist/install.user.js', addUpdateUrls(userJs), 'utf8');
+          fs.writeFileSync('dist/install.meta.js', addUpdateUrls(metaJs), 'utf8');
+          fs.copyFileSync('brand/icon.svg', 'dist/icon.svg');
+          fs.writeFileSync('dist/.nojekyll', '', 'utf8');
+
+          const html = `<!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>Video Enhancer v${pkg.version}</title>
+            <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+            <style>
+              * { box-sizing: border-box; }
+              body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                background: #0d0f13;
+                color: #f2f4f8;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+              }
+              main {
+                width: 100%;
+                max-width: 520px;
+                background: #14171d;
+                border: 1px solid #2d313b;
+                border-radius: 12px;
+                padding: 28px;
+              }
+              .head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+              .head img { width: 44px; height: 44px; border-radius: 10px; }
+              h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+              .ver { font-size: 13px; color: #a8b0bf; }
+              p { margin: 0 0 20px; color: #c7cdd8; line-height: 1.55; font-size: 15px; }
+              a.btn {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 13px 16px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 15px;
+                background: #f0a32e;
+                color: #111317;
+                margin-bottom: 16px;
+              }
+              a.btn:hover { background: #f6b249; }
+              a.btn:focus-visible { outline: 2px solid #f0a32e; outline-offset: 2px; }
+              footer {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                padding-top: 14px;
+                border-top: 1px solid #232730;
+                font-size: 13px;
+              }
+              footer a { color: #f0a32e; text-decoration: none; }
+              footer a:hover { text-decoration: underline; }
+            </style>
+          </head>
+          <body>
+            <main>
+              <div class="head">
+                <img src="./icon.svg" alt="Video Enhancer icon" width="44" height="44" />
+                <div>
+                  <h1>Video Enhancer</h1>
+                  <span class="ver">v${pkg.version}</span>
+                </div>
+              </div>
+              <p>${pkg.description}</p>
+              <a class="btn" href="./install.user.js">
+                <span>Install Userscript</span>
+                <span>Auto-updates via .meta.js</span>
+              </a>
+              <p style="font-size:13px;color:#a8b0bf;">
+                Requires Violentmonkey or Tampermonkey.
+              </p>
+              <footer>
+                <a href="https://github.com/${process.env.REPO}">GitHub Repository</a>
+                <a href="https://github.com/${process.env.REPO}/releases">Releases</a>
+                <a href="https://github.com/${process.env.REPO}/blob/main/CHANGELOG.md">Changelog</a>
+              </footer>
+            </main>
+          </body>
+          </html>
+          `;
+          fs.writeFileSync('dist/index.html', html.replace(/^          /gm, ''), 'utf8');
+          EOF
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/video-enhancer.user.js \
+            dist/video-enhancer.meta.js \
+            --title "Video Enhancer ${GITHUB_REF_NAME}" \
+            --generate-notes
+
+  deploy-pages:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

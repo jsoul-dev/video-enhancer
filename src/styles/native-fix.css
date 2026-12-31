@@ -1,0 +1,12 @@
+/* Strip Chromium's dark bottom scrim behind native HTML5 <video controls>. */
+video[controls]::-webkit-media-controls-enclosure {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+video[controls]::-webkit-media-controls-panel {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

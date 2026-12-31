@@ -1,0 +1,40 @@
+{
+  "name": "video-enhancer",
+  "version": "1.0.0",
+  "description": "Auto-mute HTML5 and YouTube embed videos, force 1080p/highest quality on YouTube embeds, clean up native video controls, and manage excluded sites.",
+  "author": "jsoul-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jsoul-dev/video-enhancer.git"
+  },
+  "homepage": "https://github.com/jsoul-dev/video-enhancer#readme",
+  "bugs": {
+    "url": "https://github.com/jsoul-dev/video-enhancer/issues"
+  },
+  "keywords": [
+    "userscript",
+    "violentmonkey",
+    "tampermonkey",
+    "html5-video",
+    "youtube-embed",
+    "auto-mute",
+    "video-player"
+  ],
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b --noEmit && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "format": "prettier --write src/"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.9.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.5",
+    "vite-plugin-monkey": "^8.1.1"
+  }
+}
