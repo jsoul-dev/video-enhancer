@@ -5,13 +5,12 @@
     <img alt="Video Enhancer" src="./brand/logo/video-enhancer-horizontal.svg" width="380" />
   </picture>
 
-  <p><strong>Auto-mute web videos, lock 1080p on YouTube embeds, clean up HTML5 controls, and manage per-site exclusions — without touching normal <code>youtube.com</code> browsing.</strong></p>
+  <p><strong>Auto-mute web videos, 1080p YouTube embeds, clean HTML5 controls &amp; site exclusions.</strong></p>
 
   <p>
     <a href="https://greasyfork.org/en/scripts/614018-video-enhancer"><img alt="Version" src="https://img.shields.io/badge/version-1.1.0-f0a32e?style=flat-square" /></a>
     <a href="https://greasyfork.org/en/scripts/614018-video-enhancer"><img alt="Greasy Fork" src="https://img.shields.io/badge/Greasy%20Fork-recommended-670000?style=flat-square" /></a>
     <a href="https://jsoul-dev.github.io/video-enhancer/"><img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square" /></a>
-    <a href="https://github.com/jsoul-dev/video-enhancer/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/jsoul-dev/video-enhancer/ci.yml?branch=main&label=CI&style=flat-square" /></a>
     <a href="https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" /></a>
   </p>
 
