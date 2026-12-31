@@ -146,19 +146,6 @@ npm run typecheck
 npm run format
 ```
 
-### Releases
-
-Release notes for `v*` tags are automatically extracted from the matching `## [x.y.z]` section in [CHANGELOG.md](CHANGELOG.md) by [publish.yml](.github/workflows/publish.yml) when creating GitHub Releases.
-
----
-
-## Other Projects
-
-| Project | Description |
-| :--- | :--- |
-| [**Messenger Enhancer**](https://github.com/jsoul-dev/messenger-enhancer) | Modern visual redesign and power-user productivity suite for Facebook Messenger — curated themes, pinned chats, custom folders, formatting tools, bulk unsend, Zen mode, and cloud sync. |
-| [**nHentai Page Badges**](https://github.com/jsoul-dev/nhentai-page-badges) | Clean page-count badges (`123P`) for nHentai gallery cards — zero-request passive extraction, Svelte 5 hydration-safe, and cross-tab rate-limit aware. |
-
 ---
 
 ## Contributing
