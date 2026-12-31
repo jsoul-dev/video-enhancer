@@ -161,16 +161,38 @@ jobs:
         with:
           path: dist
 
+      - name: Publish dist branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin dist || true
+          git checkout --orphan dist-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          cp dist/video-enhancer.user.js .
+          cp dist/video-enhancer.meta.js .
+          cp dist/install.user.js .
+          cp dist/install.meta.js .
+          cp dist/index.html .
+          cp dist/icon.svg .
+          cp dist/.nojekyll .
+          git add video-enhancer.user.js video-enhancer.meta.js install.user.js install.meta.js index.html icon.svg .nojekyll
+          git commit -m "chore(dist): publish ${{ github.ref_name }}"
+          git push origin HEAD:refs/heads/dist --force
+
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            dist/video-enhancer.user.js \
-            dist/video-enhancer.meta.js \
-            --title "Video Enhancer ${GITHUB_REF_NAME}" \
-            --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/video-enhancer.user.js dist/video-enhancer.meta.js --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              dist/video-enhancer.user.js \
+              dist/video-enhancer.meta.js \
+              --title "Video Enhancer ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
 
   deploy-pages:
     needs: publish

@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a bug or playback issue in Video Enhancer
+labels: ['bug']
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Script Version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and Userscript Manager
+      placeholder: e.g. Chrome 135 + Violentmonkey 2.31
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Affected Site or Embed URL
+      placeholder: e.g. https://example.com/video-page
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what should have happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console logs or screenshots
+      description: Enable Console debug logging in Settings and paste any relevant output.
