@@ -8,6 +8,7 @@
 
 ## Verification
 
+- [ ] `npm test` passes
 - [ ] `npm run build` succeeds without TypeScript or Vite errors
 - [ ] `npm run format` has been run on modified files
 - [ ] No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, or `document.write` introduced (Trusted Types CSP compliant)

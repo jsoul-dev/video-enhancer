@@ -136,6 +136,9 @@ npm install
 # Start Vite dev server (live reload in Violentmonkey)
 npm run dev
 
+# Run unit tests
+npm test
+
 # Type-check & build dist/video-enhancer.user.js + dist/video-enhancer.meta.js
 npm run build
 
