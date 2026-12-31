@@ -7,11 +7,11 @@ Personal list of excluded hosts for [Video Enhancer](https://github.com/jsoul-de
 Copy directly using the code block button:
 
 ```text
-facebook.com
-twitch.tv
-github.com
-x.com
 192.168.100.6
+facebook.com
+github.com
+twitch.tv
+x.com
 ```
 
 ## Raw URL
