@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Replaced the placeholder icon with the **Frame Cut** brand identity (`brand/logo/` and `brand/BRAND-GUIDELINES.md`), including optically refined symbol cuts, outlined Plus Jakarta Sans horizontal/stacked/wordmark lockups, monochrome variants, and a full web-icon / favicon set.
+- Updated the userscript manager icon, README light/dark logo header, and GitHub Pages install page with the new brand assets.
+
 ## 1.0.2
 
 - Added Import from URL in Settings (using `GM_xmlhttpRequest` with `fetch` fallback) to load `.txt` host lists or `.json` config bundles directly from raw GitHub URLs, Gists, or other HTTPS links.

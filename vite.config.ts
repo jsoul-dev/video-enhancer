@@ -8,7 +8,10 @@ const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json')
   description: string;
 };
 
-const iconSvg = readFileSync(resolve(import.meta.dirname, 'brand/icon.svg'), 'utf8')
+const iconSvg = readFileSync(
+  resolve(import.meta.dirname, 'brand/logo/video-enhancer-app-icon-dark.svg'),
+  'utf8',
+)
   .replace(/\s+/g, ' ')
   .replace(/>\s+</g, '><')
   .trim();

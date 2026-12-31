@@ -1,11 +1,21 @@
-# Video Enhancer
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./brand/logo/video-enhancer-horizontal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./brand/logo/video-enhancer-horizontal.svg" />
+    <img alt="Video Enhancer" src="./brand/logo/video-enhancer-horizontal.svg" width="360" />
+  </picture>
 
-Userscript for controlling HTML5 `<video>` elements and YouTube embeds across the web without altering normal `youtube.com` browsing.
+  <p><strong>Auto-mute HTML5 and YouTube embed videos, force 1080p/highest quality on YouTube embeds, clean up native video controls, and manage excluded sites.</strong></p>
 
-[![Version](https://img.shields.io/badge/version-1.0.2-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
-[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-auto--synced-670000?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square)](https://jsoul-dev.github.io/video-enhancer/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE)
+  <p>
+    <a href="https://greasyfork.org/en/scripts/614018-video-enhancer"><img alt="Version" src="https://img.shields.io/badge/version-1.1.0-f0a32e?style=flat-square" /></a>
+    <a href="https://greasyfork.org/en/scripts/614018-video-enhancer"><img alt="Greasy Fork" src="https://img.shields.io/badge/Greasy%20Fork-auto--synced-670000?style=flat-square" /></a>
+    <a href="https://jsoul-dev.github.io/video-enhancer/"><img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square" /></a>
+    <a href="https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" /></a>
+  </p>
+
+  <p><sub>Zero runtime dependencies · Shadow DOM isolated UI · Trusted Types CSP compliant</sub></p>
+</div>
 
 ## Installation
 

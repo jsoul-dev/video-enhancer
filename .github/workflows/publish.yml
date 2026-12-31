@@ -66,7 +66,10 @@ jobs:
           const metaJs = fs.readFileSync('dist/video-enhancer.meta.js', 'utf8');
           fs.writeFileSync('dist/install.user.js', addUpdateUrls(userJs), 'utf8');
           fs.writeFileSync('dist/install.meta.js', addUpdateUrls(metaJs), 'utf8');
-          fs.copyFileSync('brand/icon.svg', 'dist/icon.svg');
+          fs.copyFileSync('brand/logo/video-enhancer-horizontal-dark.svg', 'dist/logo.svg');
+          fs.copyFileSync('brand/logo/web-icons/favicon.ico', 'dist/favicon.ico');
+          fs.copyFileSync('brand/logo/web-icons/favicon.svg', 'dist/favicon.svg');
+          fs.copyFileSync('brand/logo/web-icons/apple-touch-icon.png', 'dist/apple-touch-icon.png');
           fs.writeFileSync('dist/.nojekyll', '', 'utf8');
 
           const html = `<!doctype html>
@@ -75,7 +78,10 @@ jobs:
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <title>Video Enhancer v${pkg.version}</title>
-            <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+            <link rel="icon" href="./favicon.ico" sizes="any" />
+            <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+            <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+            <meta name="theme-color" content="#111317" />
             <style>
               * { box-sizing: border-box; }
               body {
@@ -96,10 +102,9 @@ jobs:
                 border-radius: 12px;
                 padding: 28px;
               }
-              .head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-              .head img { width: 44px; height: 44px; border-radius: 10px; }
-              h1 { margin: 0; font-size: 24px; line-height: 1.2; }
-              .ver { font-size: 13px; color: #a8b0bf; }
+              .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+              .brand-logo { display: block; width: 280px; max-width: 100%; height: auto; }
+              .ver { font-size: 12px; color: #a8b0bf; font-variant-numeric: tabular-nums; white-space: nowrap; }
               p { margin: 0 0 20px; color: #c7cdd8; line-height: 1.55; font-size: 15px; }
               .actions { display: grid; gap: 10px; margin-bottom: 16px; }
               a.btn {
@@ -137,11 +142,8 @@ jobs:
           <body>
             <main>
               <div class="head">
-                <img src="./icon.svg" alt="Video Enhancer icon" width="44" height="44" />
-                <div>
-                  <h1>Video Enhancer</h1>
-                  <span class="ver">v${pkg.version}</span>
-                </div>
+                <h1 style="margin:0;"><img class="brand-logo" src="./logo.svg" alt="Video Enhancer" width="280" height="66" /></h1>
+                <span class="ver">v${pkg.version}</span>
               </div>
               <p>${pkg.description}</p>
               <div class="actions">
@@ -188,9 +190,12 @@ jobs:
           cp dist/install.user.js .
           cp dist/install.meta.js .
           cp dist/index.html .
-          cp dist/icon.svg .
+          cp dist/logo.svg .
+          cp dist/favicon.ico .
+          cp dist/favicon.svg .
+          cp dist/apple-touch-icon.png .
           cp dist/.nojekyll .
-          git add video-enhancer.user.js video-enhancer.meta.js install.user.js install.meta.js index.html icon.svg .nojekyll
+          git add video-enhancer.user.js video-enhancer.meta.js install.user.js install.meta.js index.html logo.svg favicon.ico favicon.svg apple-touch-icon.png .nojekyll
           git commit -m "chore(dist): publish ${{ github.ref_name }}"
           git push origin HEAD:refs/heads/dist --force
 

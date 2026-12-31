@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Video Enhancer dark app icon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#111317"/>
+  <g transform="translate(35.8 35.8) scale(0.72)">
+    <path fill="#F0A32E" fill-rule="evenodd" d="M56 36 H176.2 A14 14 0 0 1 186.1 40.1 L235.9 89.9 A14 14 0 0 1 240 99.8 V180 A40 40 0 0 1 200 220 H56 A40 40 0 0 1 16 180 V76 A40 40 0 0 1 56 36 Z M76 82 A11 11 0 0 0 65 93 V163 A11 11 0 0 0 87 163 V93 A11 11 0 0 0 76 82 Z M123 85.3 L185 121.1 A8 8 0 0 1 185 134.9 L123 170.7 A8 8 0 0 1 111 163.8 L111 92.2 A8 8 0 0 1 123 85.3 Z"/>
+  </g>
+</svg>
