@@ -2,6 +2,18 @@
 
 Userscript for controlling HTML5 `<video>` elements and YouTube embeds across the web without altering normal `youtube.com` browsing.
 
+[![Version](https://img.shields.io/badge/version-1.0.0-f0a32e?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
+[![Greasy Fork](https://img.shields.io/badge/Greasy%20Fork-auto--synced-670000?style=flat-square)](https://greasyfork.org/en/scripts/614018-video-enhancer)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-direct%20install-2563eb?style=flat-square)](https://jsoul-dev.github.io/video-enhancer/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](https://github.com/jsoul-dev/video-enhancer/blob/main/LICENSE)
+
+## Installation
+
+1. Install [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
+2. **Recommended**: [Install via Greasy Fork](https://greasyfork.org/en/scripts/614018-video-enhancer) (auto-synced via GitHub webhook).
+3. **Direct mirror**: [Install via GitHub Pages](https://jsoul-dev.github.io/video-enhancer/) (`install.user.js` with `.meta.js` automatic updates) or download `video-enhancer.user.js` from [GitHub Releases](https://github.com/jsoul-dev/video-enhancer/releases).
+4. Press `Alt+Shift+V` on any page or open the userscript manager menu to configure settings.
+
 ## Features
 
 - **Auto-mute on load**: Mutes HTML5 `<video>` elements and YouTube `/embed/` iframes on load and during the opening settle window (configurable, default `1200 ms`), then hands volume control back. Preserves the underlying volume level so unmuting restores sound right away.
@@ -14,12 +26,6 @@ Userscript for controlling HTML5 `<video>` elements and YouTube embeds across th
   - Exclude or re-enable the current site in one click from the userscript menu or Settings modal (`Alt+Shift+V`).
   - Subdomain matching is automatic (`twitch.tv` covers `*.twitch.tv`), and YouTube embeds respect their embedding parent site's exclusion.
   - Export full settings as JSON or a plain host list; import by file drop, file picker, or pasting JSON / newline-separated URLs and domains (merge or replace).
-
-## Installation
-
-1. Install [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
-2. Install from [GitHub Pages](https://jsoul-dev.github.io/video-enhancer/install.user.js) or download `video-enhancer.user.js` from [GitHub Releases](https://github.com/jsoul-dev/video-enhancer/releases).
-3. Press `Alt+Shift+V` on any page or open the userscript manager menu to configure settings.
 
 ## Development
 

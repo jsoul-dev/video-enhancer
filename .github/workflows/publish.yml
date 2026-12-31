@@ -100,6 +100,7 @@ jobs:
               h1 { margin: 0; font-size: 24px; line-height: 1.2; }
               .ver { font-size: 13px; color: #a8b0bf; }
               p { margin: 0 0 20px; color: #c7cdd8; line-height: 1.55; font-size: 15px; }
+              .actions { display: grid; gap: 10px; margin-bottom: 16px; }
               a.btn {
                 display: flex;
                 align-items: center;
@@ -109,11 +110,16 @@ jobs:
                 text-decoration: none;
                 font-weight: 600;
                 font-size: 15px;
-                background: #f0a32e;
-                color: #111317;
-                margin-bottom: 16px;
               }
-              a.btn:hover { background: #f6b249; }
+              a.primary { background: #f0a32e; color: #111317; }
+              a.primary:hover { background: #f6b249; }
+              a.secondary {
+                background: #1b1f27;
+                color: #f2f4f8;
+                border: 1px solid #2d313b;
+              }
+              a.secondary:hover { background: #252a35; }
+              .hint { font-size: 12px; font-weight: 500; opacity: 0.82; }
               a.btn:focus-visible { outline: 2px solid #f0a32e; outline-offset: 2px; }
               footer {
                 display: flex;
@@ -137,10 +143,16 @@ jobs:
                 </div>
               </div>
               <p>${pkg.description}</p>
-              <a class="btn" href="./install.user.js">
-                <span>Install Userscript</span>
-                <span>Auto-updates via .meta.js</span>
-              </a>
+              <div class="actions">
+                <a class="btn primary" href="./install.user.js">
+                  <span>Install Directly (GitHub Pages)</span>
+                  <span class="hint">Auto-updates via .meta.js</span>
+                </a>
+                <a class="btn secondary" href="https://greasyfork.org/en/scripts/614018-video-enhancer">
+                  <span>Install via Greasy Fork</span>
+                  <span class="hint">Auto-synced via webhook</span>
+                </a>
+              </div>
               <p style="font-size:13px;color:#a8b0bf;">
                 Requires Violentmonkey or Tampermonkey.
               </p>
@@ -157,7 +169,7 @@ jobs:
           EOF
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -203,4 +215,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
