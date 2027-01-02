@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Enhancer v1.1.1</title>
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#111317" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #0d0f13;
+      color: #f2f4f8;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      background: #14171d;
+      border: 1px solid #2d313b;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .brand-logo { display: block; width: 280px; max-width: 100%; height: auto; }
+    .ver { font-size: 12px; color: #a8b0bf; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    p { margin: 0 0 20px; color: #c7cdd8; line-height: 1.55; font-size: 15px; }
+    .actions { display: grid; gap: 10px; margin-bottom: 16px; }
+    a.btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    a.primary { background: #f0a32e; color: #111317; }
+    a.primary:hover { background: #f6b249; }
+    a.secondary {
+      background: #1b1f27;
+      color: #f2f4f8;
+      border: 1px solid #2d313b;
+    }
+    a.secondary:hover { background: #252a35; }
+    .hint { font-size: 12px; font-weight: 500; opacity: 0.82; }
+    a.btn:focus-visible { outline: 2px solid #f0a32e; outline-offset: 2px; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #232730;
+      font-size: 13px;
+    }
+    footer a { color: #f0a32e; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="head">
+      <h1 style="margin:0;"><img class="brand-logo" src="./logo.svg" alt="Video Enhancer" width="280" height="66" /></h1>
+      <span class="ver">v1.1.1</span>
+    </div>
+    <p>Auto-mute web videos, 1080p YouTube embeds, clean HTML5 controls & site exclusions.</p>
+    <div class="actions">
+      <a class="btn primary" href="./install.user.js">
+        <span>Install Directly (GitHub Pages)</span>
+        <span class="hint">Auto-updates via .meta.js</span>
+      </a>
+      <a class="btn secondary" href="https://greasyfork.org/en/scripts/614018-video-enhancer">
+        <span>Install via Greasy Fork</span>
+        <span class="hint">Auto-synced via webhook</span>
+      </a>
+    </div>
+    <p style="font-size:13px;color:#a8b0bf;">
+      Requires Violentmonkey or Tampermonkey.
+    </p>
+    <footer>
+      <a href="https://github.com/jsoul-dev/video-enhancer">GitHub Repository</a>
+      <a href="https://github.com/jsoul-dev/video-enhancer/releases">Releases</a>
+      <a href="https://github.com/jsoul-dev/video-enhancer/blob/main/CHANGELOG.md">Changelog</a>
+    </footer>
+  </main>
+</body>
+</html>
