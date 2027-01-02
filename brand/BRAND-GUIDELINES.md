@@ -8,7 +8,7 @@
   - **Small-size / favicon cut**: `video-enhancer-symbol-small.svg` (widened quiet-gate bar and opened play cavity for `16-24 px` legibility)
   - **Reversed symbol**: `video-enhancer-symbol-reversed.svg` (pure white `#FFFFFF`, optically thinned ~3% against dark-background irradiation)
   - **App icons**: `video-enhancer-app-icon-dark.svg` (Lumen Amber `#F0A32E` on Obsidian Ink `#111317` tile, used as the userscript manager icon) and `video-enhancer-symbol-app-icon.svg`
-  - **Horizontal lockups** (outlined vector paths, zero `<text>`): `video-enhancer-horizontal.svg` (light mode) and `video-enhancer-horizontal-dark.svg` (dark mode)
+  - **Horizontal lockups** (outlined vector paths, zero `<text>`): `video-enhancer-horizontal.svg` (light mode), `video-enhancer-horizontal-dark.svg` (dark mode), and `video-enhancer-horizontal-adaptive.svg` (auto-adapting via `@media (prefers-color-scheme: dark)` for `<img>`-only embeds like Greasy Fork)
   - **Stacked lockups**: `video-enhancer-stacked.svg` and `video-enhancer-stacked-dark.svg`
   - **Wordmark only**: `video-enhancer-wordmark.svg` and `video-enhancer-wordmark-dark.svg`
   - **One-colour variants**: `*-black.svg`, `*-white.svg`, `*-mono-d97f08.svg`, `*-mono-111317.svg`

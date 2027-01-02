@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./brand/logo/video-enhancer-horizontal-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./brand/logo/video-enhancer-horizontal.svg" />
-    <img alt="Video Enhancer" src="./brand/logo/video-enhancer-horizontal.svg" width="380" />
+    <img alt="Video Enhancer" src="./brand/logo/video-enhancer-horizontal-adaptive.svg" width="380" />
   </picture>
 
   <p><strong>Auto-mute web videos, 1080p YouTube embeds, clean HTML5 controls &amp; site exclusions.</strong></p>
